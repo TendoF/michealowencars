@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Micheal Owen Motors | Premium Cars — Harare, Zimbabwe</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f8f6f1;
+  --cream2: #f0ede4;
+  --cream3: #e8e3d7;
+  --ink: #111111;
+  --ink2: #222222;
+  --mid: #555555;
+  --muted: #999999;
+  --gold: #c49a3c;
+  --gold2: #d4aa52;
+  --white: #ffffff;
+  --border: rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.13);
+  --red: #b83232;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--white);
+  color:var(--ink);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;}
+a{text-decoration:none;color:inherit;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--cream);}
+::-webkit-scrollbar-thumb{background:var(--gold);}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 60px;
+  background:rgba(255,255,255,0.96);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:0 2px 24px rgba(0,0,0,.06);}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.logo-circle{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.logo-circle svg{width:13px;height:13px;fill:var(--gold2);}
+.logo-text .l1{font-family:'Cormorant Garamond',serif;font-size:.88rem;font-weight:700;color:var(--ink);letter-spacing:.02em;line-height:1.1;}
+.logo-text .l2{font-size:.5rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none;}
+.nav-links a{font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);transition:color .2s;}
+.nav-links a:hover{color:var(--ink);}
+.nav-btn{
+  background:var(--ink);color:var(--white);
+  padding:.38rem .95rem;font-family:'DM Sans',sans-serif;
+  font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  border:none;cursor:pointer;transition:all .2s;
+}
+.nav-btn:hover{background:var(--gold);color:var(--ink);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--ink);transition:.3s;}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mob-menu{
+  display:none;position:fixed;top:68px;left:0;right:0;
+  background:var(--white);z-index:850;
+  border-bottom:1px solid var(--border);
+  padding:1.5rem 1.5rem 2rem;flex-direction:column;gap:.5rem;
+}
+.mob-menu.open{display:flex;}
+.mob-menu a{display:block;font-size:.9rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);padding:.9rem 0;border-bottom:1px solid var(--border);transition:color .2s;}
+.mob-menu a:hover{color:var(--ink);}
+.mob-menu a:last-child{border-bottom:none;}
+
+/* ═══════════════════════════════
+   HERO — Tesla-style full-screen
+   ═══════════════════════════════ */
+.hero{
+  margin-top:68px;
+  position:relative;
+  width:100%;
+  height:calc(100vh - 68px);
+  min-height:580px;
+  overflow:hidden;
+  background:#000;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Full-bleed background photo */
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=2200&q=90');
+  background-size:cover;
+  background-position:center 50%;
+  animation:slowZoom 20s ease-in-out infinite alternate;
+  transition:background-image .8s ease;
+}
+@keyframes slowZoom{
+  0%{transform:scale(1.0);}
+  100%{transform:scale(1.06);}
+}
+/* Very light top vignette so white text sits cleanly */
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.28) 0%,
+    rgba(0,0,0,0.04) 35%,
+    rgba(0,0,0,0.04) 60%,
+    rgba(0,0,0,0.45) 100%
+  );
+}
+
+/* ── Top-center text block (exactly Tesla layout) ── */
+.hero-text{
+  position:relative;z-index:2;
+  text-align:center;
+  padding-top:clamp(48px,10vh,110px);
+  padding-left:20px;padding-right:20px;
+}
+.hero-model{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,8vw,5.5rem);
+  font-weight:700;
+  color:#fff;
+  letter-spacing:-.01em;
+  line-height:1.05;
+  margin-bottom:.45rem;
+  text-shadow:0 2px 20px rgba(0,0,0,0.35);
+}
+.hero-tagline{
+  font-family:'DM Sans',sans-serif;
+  font-size:clamp(.85rem,2.2vw,.98rem);
+  font-weight:400;
+  color:rgba(255,255,255,0.9);
+  letter-spacing:.01em;
+  margin-bottom:1.7rem;
+  text-shadow:0 1px 8px rgba(0,0,0,0.4);
+}
+.hero-tagline a{
+  color:#fff;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  font-weight:600;
+}
+
+/* ── Two buttons side by side ── */
+.hero-btns{
+  display:flex;
+  gap:.65rem;
+  justify-content:center;
+  flex-wrap:wrap;
+  padding:0 16px;
+}
+.hbtn{
+  width:min(210px,42vw);
+  padding:.88rem 0;
+  font-family:'DM Sans',sans-serif;
+  font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  border-radius:4px;
+  cursor:pointer;transition:all .22s;
+  display:inline-block;text-align:center;
+  border:none;
+}
+.hbtn-primary{
+  background:rgba(23,109,255,0.9);
+  color:#fff;
+}
+.hbtn-primary:hover{background:rgba(23,109,255,1);box-shadow:0 6px 20px rgba(23,109,255,0.4);}
+.hbtn-secondary{
+  background:rgba(255,255,255,0.9);
+  color:#111;
+}
+.hbtn-secondary:hover{background:#fff;box-shadow:0 6px 20px rgba(0,0,0,0.18);}
+
+/* ── Carousel dots ── */
+.hero-dots{
+  position:absolute;
+  bottom:clamp(72px,11vh,110px);
+  left:50%;transform:translateX(-50%);
+  z-index:3;
+  display:flex;gap:.5rem;align-items:center;
+}
+.hero-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,0.38);
+  border:none;cursor:pointer;transition:background .25s,transform .25s;
+}
+.hero-dot.active{background:#fff;transform:scale(1.25);}
+
+/* ── Bottom sticky action bar ── */
+.hero-bar{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  z-index:5;
+  display:flex;align-items:center;gap:.6rem;
+  padding:.85rem 16px;
+  background:rgba(255,255,255,0.93);
+  backdrop-filter:blur(12px);
+  border-top:1px solid rgba(0,0,0,0.07);
+}
+.hbar-icon{
+  width:44px;height:44px;flex-shrink:0;
+  background:#f2f2f2;border-radius:6px;
+  border:1px solid rgba(0,0,0,0.09);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .2s;
+}
+.hbar-icon:hover{background:#e5e5e5;}
+.hbar-icon svg{width:20px;height:20px;fill:none;stroke:#444;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.hbar-cta{
+  flex:1;
+  background:#f2f2f2;
+  border:1px solid rgba(0,0,0,0.09);
+  border-radius:6px;
+  padding:.72rem 1rem;
+  display:flex;align-items:center;gap:.65rem;
+  cursor:pointer;transition:background .2s;
+  font-family:'DM Sans',sans-serif;
+  font-size:.88rem;font-weight:600;color:#111;
+}
+.hbar-cta:hover{background:#e5e5e5;}
+.hbar-cta svg{width:20px;height:20px;fill:none;stroke:#333;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+
+/* Desktop hero bar */
+@media(min-width:768px){
+  .hero-bar{padding:.9rem 60px;gap:1rem;}
+  .hbar-icon{width:48px;height:48px;}
+  .hbar-cta{font-size:.92rem;}
+}
+
+/* WHY STRIP */
+.why-strip{background:var(--cream);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);}
+.why-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);}
+.why-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:2rem 2.2rem;
+  border-right:1px solid var(--border);
+  transition:background .2s;
+}
+.why-item:last-child{border-right:none;}
+.why-item:hover{background:var(--cream2);}
+.why-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:700;color:var(--gold);line-height:1;flex-shrink:0;
+}
+.why-t{font-size:.8rem;font-weight:600;color:var(--ink);margin-bottom:.2rem;}
+.why-s{font-size:.72rem;color:var(--muted);line-height:1.5;}
+
+/* SECTIONS */
+.section{padding:100px 60px;}
+.ct{max-width:1280px;margin:0 auto;}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.6rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.8rem;
+}
+.sec-tag::before{content:'';width:20px;height:1px;background:var(--gold);}
+.sec-h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.2rem,4vw,3.6rem);
+  font-weight:700;color:var(--ink);line-height:1.1;margin-bottom:.8rem;
+}
+.sec-h2 em{color:var(--gold);font-style:italic;}
+.sec-rule{width:36px;height:1px;background:var(--gold);margin:.8rem 0 1.2rem;}
+.sec-p{font-size:.9rem;font-weight:300;color:var(--mid);line-height:1.9;max-width:480px;}
+
+/* FILTER */
+.filter-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+.pill{
+  padding:.5rem 1.4rem;
+  background:transparent;color:var(--mid);
+  border:1px solid var(--border2);
+  font-family:'DM Sans',sans-serif;
+  font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;transition:all .2s;
+}
+.pill:hover,.pill.active{background:var(--ink);color:var(--white);border-color:var(--ink);}
+
+/* CARS GRID — WeBuyCars-style cards */
+.cars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.car-card{
+  background:var(--white);
+  border-radius:16px;
+  box-shadow:0 2px 12px rgba(0,0,0,0.08);
+  cursor:pointer;position:relative;
+  transition:box-shadow .3s,transform .3s;
+  overflow:hidden;
+}
+.car-card:hover{box-shadow:0 12px 40px rgba(0,0,0,.14);transform:translateY(-4px);}
+
+/* Photo area */
+.car-img{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--cream2);}
+.car-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.car-card:hover .car-img img{transform:scale(1.05);}
+
+/* Heart / fav button — top right on photo */
+.fav-btn{
+  position:absolute;top:12px;right:12px;
+  width:36px;height:36px;background:var(--white);
+  border-radius:50%;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px rgba(0,0,0,0.15);
+  transition:all .2s;z-index:2;
+}
+.fav-btn svg{width:16px;height:16px;fill:none;stroke:var(--mid);stroke-width:2;}
+.fav-btn:hover svg,.fav-btn.faved svg{fill:var(--red);stroke:var(--red);}
+
+/* Badge top-left */
+.car-badge-el{
+  position:absolute;top:12px;left:12px;
+  font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:.3rem .85rem;border-radius:4px;z-index:2;
+}
+.car-badge-el.new{background:var(--gold);color:var(--white);}
+.car-badge-el.sale{background:var(--red);color:var(--white);}
+
+/* Hidden view pill — keep for hover effect */
+.view-pill{display:none;}
+
+/* Card body */
+.car-body{padding:1.1rem 1.2rem 1.3rem;}
+
+/* Car title: "2022 BMW 5 Series 530i" style */
+.car-make{display:none;} /* hidden — merged into name */
+.car-name{
+  font-family:'DM Sans',sans-serif;
+  font-size:1rem;font-weight:700;color:var(--ink);
+  margin-bottom:.7rem;line-height:1.25;
+}
+.car-name strong{font-weight:800;}
+
+/* Pill row: km · rating · location */
+.car-specs{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.85rem;}
+.spec{
+  display:inline-flex;align-items:center;gap:.28rem;
+  font-size:.72rem;font-weight:500;color:var(--ink2);
+  background:#f2f2f2;border-radius:999px;
+  padding:.3rem .75rem;
+}
+.spec svg{width:12px;height:12px;fill:none;stroke:#555;stroke-width:2;stroke-linecap:round;}
+
+/* Car desc hidden — not in WeBuyCars style */
+.car-desc{display:none;}
+
+/* Price block */
+.car-footer{
+  display:flex;flex-direction:column;align-items:flex-start;
+  padding-top:.85rem;border-top:1px solid var(--border);
+  gap:.18rem;
+}
+.car-price{
+  font-family:'DM Sans',sans-serif;
+  font-size:1.6rem;font-weight:800;
+  color:#e85c00; /* orange like WeBuyCars */
+  line-height:1;
+}
+.car-price sup{font-size:.75rem;vertical-align:super;font-weight:700;}
+.car-price-original{
+  font-size:.82rem;font-weight:500;color:var(--muted);
+  text-decoration:line-through;
+}
+.car-finance{font-size:.75rem;color:var(--mid);margin-top:.1rem;}
+.car-finance span{font-weight:600;color:var(--ink);text-decoration:underline;}
+.car-certified{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.72rem;font-weight:600;color:var(--ink2);
+  margin-top:.5rem;
+}
+.car-certified::before{
+  content:'';width:10px;height:10px;border-radius:50%;
+  background:#f0b429;flex-shrink:0;
+}
+
+/* Hide old CTA button */
+.car-cta{display:none;}
+
+/* FEATURED */
+.featured-section{background:var(--cream);padding:100px 60px;}
+.featured-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.feat-img-block{position:relative;}
+.feat-main-img{aspect-ratio:3/2;overflow:hidden;}
+.feat-main-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.feat-main-img:hover img{transform:scale(1.04);}
+.feat-thumb-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+.feat-thumb{aspect-ratio:16/9;overflow:hidden;}
+.feat-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.feat-thumb:hover img{transform:scale(1.06);}
+.feat-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.6rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(196,154,60,.3);
+  padding:.4rem .9rem;margin-bottom:1.2rem;
+}
+.feat-name{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--ink);line-height:1.1;margin-bottom:.6rem;}
+.feat-price{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:700;color:var(--ink);margin:1rem 0;letter-spacing:-.01em;}
+.feat-price span{font-size:.9rem;font-weight:300;color:var(--muted);font-family:'DM Sans',sans-serif;margin-left:.3rem;}
+.feat-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.3rem 2rem;margin:1.4rem 0 2rem;}
+.feat-list li{display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:var(--mid);padding:.45rem 0;border-bottom:1px solid var(--border);}
+.feat-list li svg{width:12px;height:12px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;flex-shrink:0;}
+.feat-btns{display:flex;gap:.9rem;}
+
+/* ABOUT */
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.about-img-wrap{position:relative;}
+.about-img-main{aspect-ratio:3/4;overflow:hidden;}
+.about-img-main img{width:100%;height:100%;object-fit:cover;}
+.about-num-card{
+  position:absolute;bottom:-16px;right:-16px;
+  background:var(--ink);color:var(--white);
+  padding:1.8rem 2rem;min-width:150px;
+}
+.anc-n{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;line-height:1;color:var(--gold2);}
+.anc-l{font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:.35rem;}
+.af-list{display:flex;flex-direction:column;margin:1.5rem 0;}
+.af{display:flex;align-items:center;gap:.9rem;font-size:.86rem;color:var(--mid);padding:.8rem 0;border-bottom:1px solid var(--border);}
+.af svg{width:14px;height:14px;fill:none;stroke:var(--gold);stroke-width:2;flex-shrink:0;stroke-linecap:round;}
+.about-strip{background:var(--cream);padding:1.4rem;margin-top:1.8rem;display:flex;flex-direction:column;gap:.8rem;}
+.act{display:flex;align-items:center;gap:.8rem;font-size:.84rem;color:var(--mid);}
+.act-ico{width:34px;height:34px;flex-shrink:0;background:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.act-ico svg{width:14px;height:14px;fill:none;stroke:var(--gold2);stroke-width:2;stroke-linecap:round;}
+.act strong{display:block;font-weight:600;font-size:.82rem;color:var(--ink);}
+.act span{font-size:.74rem;color:var(--muted);}
+
+/* CONTACT */
+.contact-section{background:var(--cream);padding:100px 60px;}
+.contact-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.cinfo-list{display:flex;flex-direction:column;gap:.8rem;margin-top:2rem;}
+.cinfo-row{display:flex;align-items:flex-start;gap:1rem;background:var(--white);border:1px solid var(--border);padding:1.2rem;transition:border-color .2s;}
+.cinfo-row:hover{border-color:rgba(196,154,60,.4);}
+.cinfo-ico{width:40px;height:40px;flex-shrink:0;background:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.cinfo-ico svg{width:17px;height:17px;fill:none;stroke:var(--gold2);stroke-width:1.8;stroke-linecap:round;}
+.cinfo-lbl{font-size:.58rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem;}
+.cinfo-val{font-size:.86rem;color:var(--ink);line-height:1.5;}
+.cinfo-val a{color:var(--ink);transition:color .2s;}
+.cinfo-val a:hover{color:var(--gold);}
+.form-card{background:var(--white);border:1px solid var(--border);padding:2.5rem;}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--ink);margin-bottom:.35rem;}
+.form-sub{font-size:.82rem;color:var(--muted);margin-bottom:1.8rem;line-height:1.6;}
+.fg{margin-bottom:1.1rem;}
+.fg label{display:block;font-size:.6rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-bottom:.45rem;}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--cream);border:1px solid var(--border2);padding:.85rem 1rem;font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--ink);outline:none;transition:border-color .2s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);background:var(--white);}
+.fg textarea{resize:vertical;min-height:90px;}
+.fg select{cursor:pointer;}
+.form-row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.wa-btn{
+  width:100%;background:#25D366;color:var(--white);
+  padding:1rem;font-family:'DM Sans',sans-serif;
+  font-weight:600;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;
+  border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.6rem;
+  transition:background .2s;
+}
+.wa-btn:hover{background:#1da851;}
+.wa-btn svg{width:18px;height:18px;fill:var(--white);}
+
+/* FOOTER */
+footer{background:var(--ink);padding:64px 60px 32px;}
+.foot-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.foot-brand p{font-size:.82rem;color:rgba(255,255,255,.35);line-height:1.85;margin-top:1rem;max-width:230px;}
+.foot-col h4{font-size:.58rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.foot-col li a{font-size:.82rem;color:rgba(255,255,255,.38);transition:color .2s;}
+.foot-col li a:hover{color:var(--gold2);}
+.foot-col li span{font-size:.82rem;color:rgba(255,255,255,.38);}
+.foot-logo .l1{color:var(--white);}
+.foot-bot{border-top:1px solid rgba(255,255,255,.06);padding-top:2rem;max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.foot-bot p{font-size:.72rem;color:rgba(255,255,255,.22);}
+
+/* CAR DETAIL PAGE — WeBuyCars style */
+.car-detail{
+  display:none;position:fixed;inset:0;z-index:950;
+  background:#f5f5f5;overflow-y:auto;
+}
+.car-detail.open{display:block;animation:slideUp .32s ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+.detail-topbar{
+  position:sticky;top:0;z-index:10;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  height:56px;display:flex;align-items:center;
+  padding:0 24px;justify-content:space-between;
+}
+.back-btn{
+  display:flex;align-items:center;gap:.5rem;
+  font-size:.72rem;font-weight:600;letter-spacing:.06em;
+  color:var(--mid);cursor:pointer;transition:color .2s;
+  background:none;border:none;font-family:'DM Sans',sans-serif;
+}
+.back-btn:hover{color:var(--ink);}
+.back-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+
+/* Detail inner layout */
+.detail-inner{max-width:960px;margin:0 auto;padding:20px 20px 60px;}
+.detail-hero-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:14px;background:var(--cream2);}
+.detail-car-title{font-family:'DM Sans',sans-serif;font-size:1.35rem;font-weight:800;color:var(--ink);line-height:1.2;margin-bottom:4px;}
+.detail-price-row{display:flex;align-items:flex-end;gap:1.2rem;flex-wrap:wrap;margin:8px 0 4px;}
+.detail-price{font-size:2rem;font-weight:900;color:#e85c00;line-height:1;}
+.detail-price sup{font-size:.85rem;vertical-align:super;font-weight:700;}
+.detail-finance-wrap{display:flex;align-items:center;gap:.5rem;}
+.detail-finance-label{font-size:.72rem;color:var(--muted);}
+.detail-finance-amount{font-size:.82rem;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer;}
+.detail-vat-note{font-size:.68rem;color:var(--muted);margin-bottom:14px;}
+.detail-meta-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:18px;}
+.detail-meta-pill{display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:500;color:var(--ink2);background:var(--white);border:1px solid var(--border2);border-radius:999px;padding:.32rem .9rem;}
+.detail-meta-pill svg{width:12px;height:12px;fill:none;stroke:#555;stroke-width:2;stroke-linecap:round;}
+.detail-meta-pill .cert-dot{width:9px;height:9px;border-radius:50%;background:#f0b429;flex-shrink:0;}
+/* Action buttons */
+.detail-actions{display:flex;flex-direction:column;gap:.55rem;margin-bottom:20px;}
+.detail-btn-reserve{width:100%;background:#e85c00;color:#fff;padding:.95rem;border:none;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.6rem;transition:background .2s;}
+.detail-btn-reserve:hover{background:#cf4f00;}
+.detail-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;}
+.detail-btn-secondary{background:var(--ink);color:#fff;padding:.85rem;border:none;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:background .2s;}
+.detail-btn-secondary:hover{background:#333;}
+.detail-btn-outline{background:var(--white);color:var(--ink);padding:.85rem;border:1.5px solid var(--border2);border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:border-color .2s,background .2s;}
+.detail-btn-outline:hover{border-color:var(--ink);}
+.detail-btn-icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex-shrink:0;}
+/* Info cards */
+.detail-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.4rem;margin-bottom:14px;}
+.detail-card-title{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-bottom:1.1rem;}
+.detail-row{display:flex;justify-content:space-between;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--border);font-size:.84rem;}
+.detail-row:last-child{border-bottom:none;}
+.detail-row-label{color:var(--mid);}
+.detail-row-value{font-weight:700;color:var(--ink);text-align:right;}
+/* Spec quick icons */
+.detail-spec-row{display:flex;gap:1.4rem;flex-wrap:wrap;margin-bottom:.5rem;}
+.detail-spec{display:flex;flex-direction:column;align-items:center;gap:.25rem;min-width:56px;}
+.detail-spec-ico{width:38px;height:38px;background:var(--cream);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.detail-spec-ico svg{width:20px;height:20px;fill:none;stroke:var(--mid);stroke-width:1.8;stroke-linecap:round;}
+.detail-spec-lbl{font-size:.6rem;color:var(--muted);text-align:center;}
+.detail-spec-val{font-size:.78rem;font-weight:700;color:var(--ink);text-align:center;}
+/* Condition badge */
+.detail-condition-badge{display:flex;align-items:flex-start;gap:.7rem;background:#fffbf0;border:1px solid #f0c040;border-radius:8px;padding:1rem 1.1rem;margin:.8rem 0 1rem;}
+.detail-cond-dot{width:14px;height:14px;border-radius:50%;background:#f0b429;flex-shrink:0;margin-top:3px;}
+.detail-cond-text{font-size:.82rem;color:var(--ink2);line-height:1.65;}
+.detail-view-cond{width:100%;background:var(--white);border:1.5px solid var(--border2);border-radius:8px;padding:.75rem;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:border-color .2s;}
+.detail-view-cond:hover{border-color:var(--ink);}
+.detail-view-cond svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+@media(min-width:768px){
+  .detail-inner{padding:28px 40px 80px;}
+  .detail-hero-img{aspect-ratio:16/8;}
+  .detail-car-title{font-size:1.6rem;}
+  .detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;}
+  .detail-btn-reserve{grid-column:1/-1;}
+  .detail-btn-row{display:contents;}
+}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  nav{padding:0 30px;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .section{padding:70px 30px;}
+  .featured-section,.contact-section{padding:70px 30px;}
+  .cars-grid{grid-template-columns:repeat(2,1fr);}
+  .featured-grid,.about-layout,.contact-grid{grid-template-columns:1fr;gap:3rem;}
+  footer{padding:50px 30px 24px;}
+  .foot-inner{grid-template-columns:1fr 1fr;gap:2rem;}
+  .why-inner{grid-template-columns:repeat(2,1fr);}
+  .why-item:nth-child(2){border-right:none;}
+  .hero-text{padding-top:clamp(44px,9vh,90px);}
+}
+@media(max-width:640px){
+  nav{padding:0 16px;height:56px;}
+  .mob-menu{top:56px;}
+  .hero{margin-top:56px;height:calc(100vh - 56px);}
+  .hero-text{padding-top:clamp(36px,8vh,70px);}
+  .cars-grid{grid-template-columns:1fr;}
+  .why-inner{grid-template-columns:1fr;}
+  .why-item{border-right:none;border-bottom:1px solid var(--border);}
+  .section{padding:56px 16px;}
+  .featured-section,.contact-section{padding:56px 16px;}
+  footer{padding:40px 16px 20px;}
+  .foot-inner{grid-template-columns:1fr;}
+  .feat-btns{flex-direction:column;}
+  .form-row2{grid-template-columns:1fr;}
+  .feat-list{grid-template-columns:1fr;}
+  .detail-topbar{padding:0 16px;}
+  .hbtn{width:min(180px,44vw);font-size:.72rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">
+    <div class="logo-circle">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    </div>
+    <div class="logo-text">
+      <div class="l1">Micheal Owen Motors</div>
+      <div class="l2">Harare, Zimbabwe</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#inventory">Inventory</a></li>
+    <li><a href="#featured">Featured</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire Now</button>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#inventory" onclick="closeMob()">Inventory</a>
+  <a href="#featured" onclick="closeMob()">Featured</a>
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+</div>
+
+<!-- ═══════════ HERO — TESLA STYLE ═══════════ -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+
+  <!-- Top-centered text (mirrors Tesla: title + subtitle + two buttons) -->
+  <div class="hero-text">
+    <div class="hero-model">Luxury Stock</div>
+    <div class="hero-tagline">Finance from $0 Deposit &nbsp;·&nbsp; <a href="#inventory">View All Cars</a></div>
+    <div class="hero-btns">
+      <button class="hbtn hbtn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire Now</button>
+      <button class="hbtn hbtn-secondary" onclick="document.getElementById('inventory').scrollIntoView({behavior:'smooth'})">View Inventory</button>
+    </div>
+  </div>
+
+  <!-- Carousel dots -->
+  <div class="hero-dots" id="heroDots"></div>
+
+  <!-- Bottom action bar (mirrors Tesla's "Schedule a Drive Today") -->
+  <div class="hero-bar">
+    <button class="hbar-icon" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" aria-label="Chat">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+    <button class="hbar-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Schedule a Test Drive Today
+    </button>
+  </div>
+</section>
+<!-- ═══════════ END HERO ═══════════ -->
+
+<!-- WHY STRIP -->
+<div class="why-strip">
+  <div class="why-inner">
+    <div class="why-item">
+      <div class="why-num">01</div>
+      <div>
+        <div class="why-t">Verified Stock</div>
+        <div class="why-s">Every car fully inspected &amp; documented</div>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">02</div>
+      <div>
+        <div class="why-t">Finance Available</div>
+        <div class="why-s">Flexible plans from $0 deposit</div>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">03</div>
+      <div>
+        <div class="why-t">Nationwide Delivery</div>
+        <div class="why-s">We deliver across Zimbabwe</div>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">04</div>
+      <div>
+        <div class="why-t">Trade-Ins Welcome</div>
+        <div class="why-s">Get top value for your current car</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INVENTORY -->
+<section class="section" id="inventory">
+  <div class="ct">
+    <div class="sec-tag">Our Collection</div>
+    <h2 class="sec-h2">Premium <em>Vehicles</em></h2>
+    <div class="sec-rule"></div>
+    <p class="sec-p" style="margin-bottom:2.5rem">Handpicked luxury and performance cars available now in Harare.</p>
+
+    <div class="filter-row">
+      <button class="pill active" onclick="filterCars('all',this)">All</button>
+      <button class="pill" onclick="filterCars('sedan',this)">Sedans</button>
+      <button class="pill" onclick="filterCars('suv',this)">SUVs</button>
+      <button class="pill" onclick="filterCars('coupe',this)">Coupés</button>
+      <button class="pill" onclick="filterCars('van',this)">Vans</button>
+    </div>
+
+    <div class="cars-grid" id="carsGrid">
+      <!-- Card 1 — BMW -->
+      <div class="car-card" data-cat="sedan" onclick="openDetail(0)">
+        <div class="car-img">
+          <img src="2022 BMW 5 Series 530i M Sport.jpeg" alt="BMW 5 Series" loading="lazy">
+          <div class="car-badge-el new">New Arrival</div>
+          <button class="fav-btn" onclick="toggleFav(event,this)" aria-label="Favourite">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="car-body">
+          <div class="car-name"><strong>2022 BMW</strong> 5 Series 530i M Sport</div>
+          <div class="car-specs">
+            <span class="spec">32 000 km</span>
+            <span class="spec">A Rated</span>
+            <span class="spec"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Harare</span>
+          </div>
+          <div class="car-footer">
+            <div class="car-price"><sup>$</sup>32,500</div>
+            <div class="car-price-original">$34,000</div>
+            <div class="car-finance">Finance from <span>$645 p/m</span></div>
+            <div class="car-certified">Certified</div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 2 — Audi -->
+      <div class="car-card" data-cat="suv" onclick="openDetail(1)">
+        <div class="car-img">
+          <img src="2021 Audi Q5 2.0 TDI S-Line Quattro.webp" alt="Audi Q5" loading="lazy">
+          <div class="car-badge-el sale">Special Price</div>
+          <button class="fav-btn" onclick="toggleFav(event,this)" aria-label="Favourite">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="car-body">
+          <div class="car-name"><strong>2021 Audi</strong> Q5 2.0 TDI S-Line Quattro</div>
+          <div class="car-specs">
+            <span class="spec">45 000 km</span>
+            <span class="spec">A Rated</span>
+            <span class="spec"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Harare</span>
+          </div>
+          <div class="car-footer">
+            <div class="car-price"><sup>$</sup>41,000</div>
+            <div class="car-price-original">$43,500</div>
+            <div class="car-finance">Finance from <span>$815 p/m</span></div>
+            <div class="car-certified">Certified</div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 — Mercedes -->
+      <div class="car-card" data-cat="coupe" onclick="openDetail(2)">
+        <div class="car-img">
+          <img src="benz.webp" alt="Mercedes C-Class Coupe" loading="lazy">
+          <button class="fav-btn" onclick="toggleFav(event,this)" aria-label="Favourite">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="car-body">
+          <div class="car-name"><strong>2023 Mercedes-Benz</strong> C300 Coupé AMG Line</div>
+          <div class="car-specs">
+            <span class="spec">18 000 km</span>
+            <span class="spec">A Rated</span>
+            <span class="spec"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Harare</span>
+          </div>
+          <div class="car-footer">
+            <div class="car-price"><sup>$</sup>54,900</div>
+            <div class="car-price-original">$57,500</div>
+            <div class="car-finance">Finance from <span>$1,090 p/m</span></div>
+            <div class="car-certified">Certified</div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 4 — Toyota Baby Quantum (WhatsApp catalogue) -->
+      <div class="car-card" data-cat="van" onclick="openDetail(3)">
+        <div class="car-img">
+          <img src="toyota baby quantam.jpeg" alt="Toyota Quantum" loading="lazy">
+          <div class="car-badge-el new">New Arrival</div>
+          <button class="fav-btn" onclick="toggleFav(event,this)" aria-label="Favourite">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="car-body">
+          <div class="car-name"><strong>Toyota</strong> Baby Quantum Super GL</div>
+          <div class="car-specs">
+            <span class="spec">Low km</span>
+            <span class="spec">A Rated</span>
+            <span class="spec"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Harare</span>
+          </div>
+          <div class="car-footer">
+            <div class="car-price"><sup>$</sup>15,000</div>
+            <div class="car-finance">Finance from <span>$298 p/m</span></div>
+            <div class="car-certified">Certified</div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 5 — Honda GP5 (WhatsApp catalogue) -->
+      <div class="car-card" data-cat="sedan" onclick="openDetail(4)">
+        <div class="car-img">
+          <img src="Honda GP5.jpeg" alt="Honda Fit GP5" loading="lazy">
+          <button class="fav-btn" onclick="toggleFav(event,this)" aria-label="Favourite">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="car-body">
+          <div class="car-name"><strong>Honda</strong> Fit GP5 1.5 Hybrid</div>
+          <div class="car-specs">
+            <span class="spec">62 000 km</span>
+            <span class="spec">A Rated</span>
+            <span class="spec"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Harare</span>
+          </div>
+          <div class="car-footer">
+            <div class="car-price"><sup>$</sup>8,400</div>
+            <div class="car-finance">Finance from <span>$167 p/m</span></div>
+            <div class="car-certified">Certified</div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 6 — Honda GP5 Hybrid (WhatsApp catalogue) -->
+      <div class="car-card" data-cat="sedan" onclick="openDetail(5)">
+        <div class="car-img">
+          <img src="Honda GP5.jpeg" alt="Honda GP5 Hybrid" loading="lazy">
+          <div class="car-badge-el sale">Special Price</div>
+          <button class="fav-btn" onclick="toggleFav(event,this)" aria-label="Favourite">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="car-body">
+          <div class="car-name"><strong>Honda</strong> GP5 Hybrid CVT</div>
+          <div class="car-specs">
+            <span class="spec">71 000 km</span>
+            <span class="spec">A Rated</span>
+            <span class="spec"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Harare</span>
+          </div>
+          <div class="car-footer">
+            <div class="car-price"><sup>$</sup>8,400</div>
+            <div class="car-finance">Finance from <span>$167 p/m</span></div>
+            <div class="car-certified">Certified</div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 7 — Honda Fit GK3 (WhatsApp catalogue) -->
+      <div class="car-card" data-cat="sedan" onclick="openDetail(6)">
+        <div class="car-img">
+          <img src="hondafitgk3.jpeg" alt="Honda Fit GK3" loading="lazy">
+          <button class="fav-btn" onclick="toggleFav(event,this)" aria-label="Favourite">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="car-body">
+          <div class="car-name"><strong>Honda</strong> Fit GK3 1.3 i-VTEC</div>
+          <div class="car-specs">
+            <span class="spec">58 000 km</span>
+            <span class="spec">A Rated</span>
+            <span class="spec"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Harare</span>
+          </div>
+          <div class="car-footer">
+            <div class="car-price"><sup>$</sup>7,850</div>
+            <div class="car-finance">Finance from <span>$156 p/m</span></div>
+            <div class="car-certified">Certified</div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 8 — Toyota RAV4 -->
+      <div class="car-card" data-cat="suv" onclick="openDetail(7)">
+        <div class="car-img">
+          <img src="2020 Toyota RAV4 2.0 VX Auto.webp" alt="Toyota RAV4" loading="lazy">
+          <div class="car-badge-el new">New Arrival</div>
+          <button class="fav-btn" onclick="toggleFav(event,this)" aria-label="Favourite">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="car-body">
+          <div class="car-name"><strong>2020 Toyota</strong> RAV4 2.0 VX Auto</div>
+          <div class="car-specs">
+            <span class="spec">54 000 km</span>
+            <span class="spec">A Rated</span>
+            <span class="spec"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Harare</span>
+          </div>
+          <div class="car-footer">
+            <div class="car-price"><sup>$</sup>26,500</div>
+            <div class="car-price-original">$28,000</div>
+            <div class="car-finance">Finance from <span>$526 p/m</span></div>
+            <div class="car-certified">Certified</div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 9 — Volkswagen Polo -->
+      <div class="car-card" data-cat="sedan" onclick="openDetail(8)">
+        <div class="car-img">
+          <img src="2021 Volkswagen Polo 1.0 TSI Comfortline.webp" alt="Volkswagen Polo" loading="lazy">
+          <button class="fav-btn" onclick="toggleFav(event,this)" aria-label="Favourite">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="car-body">
+          <div class="car-name"><strong>2021 Volkswagen</strong> Polo 1.0 TSI Comfortline</div>
+          <div class="car-specs">
+            <span class="spec">38 000 km</span>
+            <span class="spec">A Rated</span>
+            <span class="spec"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Harare</span>
+          </div>
+          <div class="car-footer">
+            <div class="car-price"><sup>$</sup>14,900</div>
+            <div class="car-finance">Finance from <span>$296 p/m</span></div>
+            <div class="car-certified">Certified</div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 10 — Mazda CX-5 -->
+      <div class="car-card" data-cat="suv" onclick="openDetail(9)">
+        <div class="car-img">
+          <img src="2022 Mazda CX-5 2.0 Active Auto.webp" alt="Mazda CX-5" loading="lazy">
+          <div class="car-badge-el sale">Special Price</div>
+          <button class="fav-btn" onclick="toggleFav(event,this)" aria-label="Favourite">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="car-body">
+          <div class="car-name"><strong>2022 Mazda</strong> CX-5 2.0 Active Auto</div>
+          <div class="car-specs">
+            <span class="spec">29 000 km</span>
+            <span class="spec">A Rated</span>
+            <span class="spec"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Harare</span>
+          </div>
+          <div class="car-footer">
+            <div class="car-price"><sup>$</sup>22,000</div>
+            <div class="car-price-original">$23,500</div>
+            <div class="car-finance">Finance from <span>$437 p/m</span></div>
+            <div class="car-certified">Certified</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="featured-section" id="featured">
+  <div class="featured-grid">
+    <div class="feat-img-block">
+      <div class="feat-main-img">
+        <img src="https://images.unsplash.com/photo-1616788494707-ec28f08d05a1?w=900&q=85" alt="Mercedes E-Class" loading="lazy">
+      </div>
+      <div class="feat-thumb-row">
+        <div class="feat-thumb"><img src="https://images.unsplash.com/photo-1617531653332-bd46c16f7d61?w=400&q=80" alt="Interior" loading="lazy"></div>
+        <div class="feat-thumb"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&q=80" alt="Rear" loading="lazy"></div>
+      </div>
+    </div>
+    <div>
+      <div class="feat-tag">Featured Vehicle</div>
+      <div class="feat-name">Mercedes-Benz E350 AMG Line</div>
+      <p style="font-size:.88rem;color:var(--mid);line-height:1.9">The pinnacle of executive luxury. This low-mileage E350 is loaded with every available option — a car that commands attention wherever it goes.</p>
+      <div class="feat-price">$38,900 <span>negotiable</span></div>
+      <ul class="feat-list">
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>2022 Model Year</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>28,000 km</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>AMG Body Kit</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Panoramic Sunroof</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Burmester Audio</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Heated Seats</li>
+      </ul>
+      <div class="feat-btns">
+        <button class="btn-ink" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire Now</button>
+        <button class="btn-line" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Test Drive</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="ct">
+    <div class="about-layout">
+      <div class="about-img-wrap">
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=85" alt="About Micheal Owen Motors" loading="lazy">
+        </div>
+        <div class="about-num-card">
+          <div class="anc-n">15+</div>
+          <div class="anc-l">Years in Business</div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-tag">Our Story</div>
+        <h2 class="sec-h2">Harare's <em>Trusted</em> Dealer</h2>
+        <div class="sec-rule"></div>
+        <p class="sec-p">Micheal Owen Motors has been Zimbabwe's premier destination for premium pre-owned and new vehicles since 2009. We believe buying a car should be an experience to remember — transparent, personal, and exciting.</p>
+        <div class="af-list">
+          <div class="af"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>500+ satisfied customers</div>
+          <div class="af"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Full mechanical inspection on every vehicle</div>
+          <div class="af"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Flexible finance &amp; trade-in options</div>
+          <div class="af"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Nationwide delivery across Zimbabwe</div>
+        </div>
+        <div class="about-strip">
+          <div class="act">
+            <div class="act-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.42 2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16"/></svg></div>
+            <div><strong>+263 77 123 4567</strong><span>Mon–Sat, 8am–6pm</span></div>
+          </div>
+          <div class="act">
+            <div class="act-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><strong>123 Enterprise Road, Harare</strong><span>Open daily — visit us anytime</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="sec-tag">Get In Touch</div>
+      <h2 class="sec-h2">Let's Find Your <em>Perfect Car</em></h2>
+      <div class="sec-rule"></div>
+      <p class="sec-p">Whether you're ready to buy or just browsing, our team is here to help every step of the way.</p>
+      <div class="cinfo-list">
+        <div class="cinfo-row">
+          <div class="cinfo-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.42 2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16"/></svg></div>
+          <div><div class="cinfo-lbl">Phone</div><div class="cinfo-val"><a href="tel:+2637712345">+263 77 123 4567</a></div></div>
+        </div>
+        <div class="cinfo-row">
+          <div class="cinfo-ico"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div class="cinfo-lbl">Email</div><div class="cinfo-val"><a href="mailto:info@michealowenmotors.co.zw">info@michealowenmotors.co.zw</a></div></div>
+        </div>
+        <div class="cinfo-row">
+          <div class="cinfo-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="cinfo-lbl">Address</div><div class="cinfo-val">123 Enterprise Road, Harare, Zimbabwe</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-title">Send an Enquiry</div>
+      <div class="form-sub">Fill in the form and we'll be in touch within a few hours.</div>
+      <div class="fg"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+      <div class="form-row2">
+        <div class="fg"><label>Phone</label><input type="tel" placeholder="+263 ..."></div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="you@email.com"></div>
+      </div>
+      <div class="fg">
+        <label>Vehicle of Interest</label>
+        <select>
+          <option>BMW 5 Series 530i — $32,500</option>
+          <option>Audi Q5 S-Line — $41,000</option>
+          <option>Mercedes C300 Coupé — $54,900</option>
+          <option>Mercedes E350 — $38,900</option>
+          <option>General Enquiry</option>
+        </select>
+      </div>
+      <div class="fg"><label>Message</label><textarea placeholder="Any questions or requirements..."></textarea></div>
+      <button class="wa-btn" onclick="alert('Message sent! We will contact you on WhatsApp shortly.')">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        Send via WhatsApp
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <div class="nav-logo foot-logo">
+        <div class="logo-circle"><svg viewBox="0 0 24 24" style="fill:none;stroke:#d4aa52;stroke-width:2;stroke-linecap:round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <div class="logo-text">
+          <div class="l1">Micheal Owen Motors</div>
+          <div class="l2" style="color:rgba(255,255,255,.3)">Harare, Zimbabwe</div>
+        </div>
+      </div>
+      <p>Premium pre-owned and new vehicles, trusted by hundreds of Zimbabweans since 2009.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Inventory</h4>
+      <ul>
+        <li><a href="#inventory">All Cars</a></li>
+        <li><a href="#inventory">Sedans</a></li>
+        <li><a href="#inventory">SUVs</a></li>
+        <li><a href="#inventory">Coupés</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#contact">Finance</a></li>
+        <li><a href="#contact">Trade-In</a></li>
+        <li><a href="#contact">Test Drive</a></li>
+        <li><a href="#contact">Delivery</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><span>+263 77 123 4567</span></li>
+        <li><span>info@michealowenmotors.co.zw</span></li>
+        <li><span>123 Enterprise Rd, Harare</span></li>
+        <li><span>Mon–Sat 8am–6pm</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <p>&copy; 2025 Micheal Owen Motors. All rights reserved.</p>
+    <p>Premium Cars · Harare, Zimbabwe</p>
+  </div>
+</footer>
+
+<!-- CAR DETAIL OVERLAY — WeBuyCars style -->
+<div class="car-detail" id="carDetail">
+  <div class="detail-topbar">
+    <button class="back-btn" onclick="closeDetail()">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Inventory
+    </button>
+    <div style="font-size:.7rem;color:var(--muted);font-weight:500">Micheal Owen Motors</div>
+  </div>
+  <div class="detail-inner" id="detailContent"></div>
+</div>
+
+<script>
+/* ── Nav scroll shadow ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+/* ── Hamburger ── */
+const ham = document.getElementById('hamburger');
+const mob = document.getElementById('mobMenu');
+ham.addEventListener('click', () => {
+  ham.classList.toggle('open');
+  mob.classList.toggle('open');
+});
+function closeMob() {
+  ham.classList.remove('open');
+  mob.classList.remove('open');
+}
+
+/* ── Hero carousel ── */
+const slides = [
+  { img:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=2200&q=90', title:'Luxury Stock', sub:'Finance from $0 Deposit' },
+  { img:'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=2200&q=90', title:'Premium SUVs', sub:'Quattro · 4MATIC · xDrive' },
+];
+let activeDot = 0;
+const bgEl = document.getElementById('heroBg');
+const dotsEl = document.getElementById('heroDots');
+const modelEl = document.querySelector('.hero-model');
+const taglineEl = document.querySelector('.hero-tagline');
+
+slides.forEach((_, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'hero-dot' + (i === 0 ? ' active' : '');
+  btn.addEventListener('click', () => goSlide(i));
+  dotsEl.appendChild(btn);
+});
+
+function goSlide(i) {
+  activeDot = i;
+  bgEl.style.backgroundImage = `url('${slides[i].img}')`;
+  modelEl.textContent = slides[i].title;
+  document.querySelectorAll('.hero-dot').forEach((d,idx) => d.classList.toggle('active', idx===i));
+}
+setInterval(() => goSlide((activeDot + 1) % slides.length), 6000);
+// Init first slide
+bgEl.style.backgroundImage = `url('${slides[0].img}')`;
+
+/* ── Car filter ── */
+function filterCars(cat, btn) {
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.car-card').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+/* ── Favourite toggle ── */
+function toggleFav(e, btn) {
+  e.stopPropagation();
+  btn.classList.toggle('faved');
+}
+
+/* ── Car detail ── */
+const carData = [
+  {
+    make:'BMW', name:'5 Series 530i M Sport', price:'$32,500', year:'2022', km:'32 000 km',
+    fuel:'Petrol', trans:'Automatic', drive:'4X2', finance:'$645 p/m',
+    img:'2022 BMW 5 Series 530i M Sport.jpeg',
+    desc:'M Sport Package with panoramic sunroof, adaptive LED headlights, leather interior, and BMW Live Cockpit Professional. Impeccably maintained single-owner vehicle.',
+    location:'Harare', warranty:'2027/05/01', service:'Complete, Up To Date', spare:'Yes'
+  },
+  {
+    make:'Audi', name:'Q5 2.0 TDI S-Line Quattro', price:'$41,000', year:'2021', km:'45 000 km',
+    fuel:'Diesel', trans:'Automatic', drive:'4X4', finance:'$815 p/m',
+    img:'2021 Audi Q5 2.0 TDI S-Line Quattro.webp',
+    desc:'Quattro AWD, Virtual Cockpit Plus, Bang & Olufsen sound system, panoramic glass roof, and S-Line exterior with 20" alloys. A premium family SUV in immaculate condition.',
+    location:'Harare', warranty:'2026/08/15', service:'Complete, Up To Date', spare:'Yes'
+  },
+  {
+    make:'Mercedes-Benz', name:'C300 Coupé AMG Line', price:'$54,900', year:'2023', km:'18 000 km',
+    fuel:'Petrol', trans:'Automatic', drive:'4X2', finance:'$1 090 p/m',
+    img:'2023 Mercedes-Benz C300 Coupé AMG Li....webp',
+    desc:'AMG Line package, Burmester surround sound, head-up display, 64-colour ambient lighting, and MBUX infotainment. Near-new condition with full service history.',
+    location:'Harare', warranty:'2028/04/20', service:'Complete, Up To Date', spare:'Yes'
+  },
+  {
+    make:'Toyota', name:'Baby Quantum Super GL', price:'$15,000', year:'2019', km:'Low km',
+    fuel:'Petrol', trans:'Manual', drive:'4X2', finance:'$298 p/m',
+    img:'toyota baby quantam.jpeg',
+    desc:'Toyota Baby Quantum with Super GL body kit. Spacious and reliable, ideal for family or business use. Well maintained with full service history.',
+    location:'Harare', warranty:'2026/06/01', service:'Complete, Up To Date', spare:'Yes'
+  },
+  {
+    make:'Honda', name:'Fit GP5 1.5 Hybrid', price:'$8,400', year:'2015', km:'62 000 km',
+    fuel:'Hybrid', trans:'CVT', drive:'4X2', finance:'$167 p/m',
+    img:'Honda GP5.jpeg',
+    desc:'Honda Fit GP5 in excellent condition. Fuel-efficient hybrid drivetrain, perfect for city and highway driving. Low running costs and reliable Japanese engineering.',
+    location:'Harare', warranty:'2026/07/01', service:'Complete, Up To Date', spare:'Yes'
+  },
+  {
+    make:'Honda', name:'GP5 Hybrid CVT', price:'$8,400', year:'2016', km:'71 000 km',
+    fuel:'Hybrid', trans:'CVT', drive:'4X2', finance:'$167 p/m',
+    img:'Honda GP5.jpeg',
+    desc:'Honda GP5 Hybrid with smooth CVT transmission. Exceptional fuel economy and a comfortable interior. A practical and stylish choice for everyday driving.',
+    location:'Harare', warranty:'2026/09/01', service:'Complete, Up To Date', spare:'Yes'
+  },
+  {
+    make:'Honda', name:'Fit GK3 1.3 i-VTEC', price:'$7,850', year:'2014', km:'58 000 km',
+    fuel:'Petrol', trans:'Manual', drive:'4X2', finance:'$156 p/m',
+    img:'hondafitgk3.jpeg',
+    desc:'Honda Fit GK3 with the refined 1.3 i-VTEC engine. Nimble, economical, and easy to park. Perfect first car or city runabout with a proven reliability record.',
+    location:'Harare', warranty:'2026/05/15', service:'Complete, Up To Date', spare:'Yes'
+  },
+  {
+    make:'Toyota', name:'RAV4 2.0 VX Auto', price:'$26,500', year:'2020', km:'54 000 km',
+    fuel:'Petrol', trans:'Automatic', drive:'4X4', finance:'$526 p/m',
+    img:'2020 Toyota RAV4 2.0 VX Auto.webp',
+    desc:'Toyota RAV4 VX in top-spec trim. Full leather, 4WD, reverse camera, and all the safety tech you need. A trusted family SUV with outstanding resale value.',
+    location:'Harare', warranty:'2027/02/10', service:'Complete, Up To Date', spare:'Yes'
+  },
+  {
+    make:'Volkswagen', name:'Polo 1.0 TSI Comfortline', price:'$14,900', year:'2021', km:'38 000 km',
+    fuel:'Petrol', trans:'Automatic', drive:'4X2', finance:'$296 p/m',
+    img:'2021 Volkswagen Polo 1.0 TSI Comfortline.webp',
+    desc:'Volkswagen Polo TSI with turbocharged 1.0-litre engine. Refined, well-equipped, and surprisingly sprightly. Apple CarPlay, cruise control, and full VW service history.',
+    location:'Harare', warranty:'2026/11/20', service:'Complete, Up To Date', spare:'Yes'
+  },
+  {
+    make:'Mazda', name:'CX-5 2.0 Active Auto', price:'$22,000', year:'2022', km:'29 000 km',
+    fuel:'Petrol', trans:'Automatic', drive:'4X2', finance:'$437 p/m',
+    img:'2022 Mazda CX-5 2.0 Active Auto.webp',
+    desc:'Mazda CX-5 with stunning KODO design and near-new condition. Features heated seats, Bose sound system, and Mazda\'s i-Activsense safety suite. A cut above the competition.',
+    location:'Harare', warranty:'2027/08/05', service:'Complete, Up To Date', spare:'Yes'
+  },
+];
+
+function openDetail(i) {
+  const c = carData[i];
+  document.getElementById('detailContent').innerHTML = `
+    <img class="detail-hero-img" src="${c.img}" alt="${c.name}">
+
+    <div class="detail-car-title">${c.year} ${c.make} ${c.name}</div>
+
+    <div class="detail-price-row">
+      <div class="detail-price">${c.price}</div>
+      <div class="detail-finance-wrap">
+        <span class="detail-finance-label">Finance from</span>
+        <span class="detail-finance-amount">${c.finance}</span>
+      </div>
+    </div>
+    <div class="detail-vat-note">Incl. VAT &nbsp;|&nbsp; Excl. Admin Fees</div>
+
+    <div class="detail-meta-row">
+      <span class="detail-meta-pill">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        ${c.location}
+      </span>
+      <span class="detail-meta-pill"><span class="cert-dot"></span>Certified</span>
+      <span class="detail-meta-pill"><strong>A</strong>&nbsp;Rated</span>
+    </div>
+
+    <div class="detail-actions">
+      <button class="detail-btn-reserve" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});closeDetail()">
+        <svg class="detail-btn-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Reserve This Vehicle
+      </button>
+      <div class="detail-btn-row">
+        <button class="detail-btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});closeDetail()">
+          <svg class="detail-btn-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          I'm Interested
+        </button>
+        <button class="detail-btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});closeDetail()">
+          <svg class="detail-btn-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Get Finance
+        </button>
+        <button class="detail-btn-outline" onclick="closeDetail()">
+          <svg class="detail-btn-icon" viewBox="0 0 24 24"><polyline points="8 17 3 12 8 7"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+          Compare
+        </button>
+        <button class="detail-btn-outline" onclick="">
+          <svg class="detail-btn-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Set Alert
+        </button>
+      </div>
+    </div>
+
+    <!-- Vehicle Details -->
+    <div class="detail-card">
+      <div class="detail-card-title">Vehicle Details</div>
+      <div class="detail-row"><span class="detail-row-label">Make</span><span class="detail-row-value">${c.make}</span></div>
+      <div class="detail-row"><span class="detail-row-label">Model</span><span class="detail-row-value">${c.name.split(' ')[0]}</span></div>
+      <div class="detail-row"><span class="detail-row-label">Year</span><span class="detail-row-value">${c.year}</span></div>
+      <div class="detail-row"><span class="detail-row-label">Mileage</span><span class="detail-row-value">${c.km}</span></div>
+      <div class="detail-row"><span class="detail-row-label">Fuel Type</span><span class="detail-row-value">${c.fuel}</span></div>
+      <div class="detail-row"><span class="detail-row-label">Transmission</span><span class="detail-row-value">${c.trans}</span></div>
+      <div class="detail-row"><span class="detail-row-label">Drive Type</span><span class="detail-row-value">${c.drive}</span></div>
+      <div class="detail-row"><span class="detail-row-label">Branch</span><span class="detail-row-value">${c.location}</span></div>
+    </div>
+
+    <!-- Vehicle Condition -->
+    <div class="detail-card">
+      <div class="detail-card-title">Vehicle Condition</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:.82rem;margin-bottom:.3rem;">
+        <span style="color:var(--mid)">Condition Report</span>
+        <span style="display:inline-flex;align-items:center;gap:.4rem;font-weight:600;color:#b07d00;font-size:.78rem;"><span style="width:9px;height:9px;border-radius:50%;background:#f0b429;display:inline-block;"></span>Certified</span>
+      </div>
+      <div class="detail-condition-badge">
+        <div class="detail-cond-dot"></div>
+        <div class="detail-cond-text">Vehicle has no roadworthy-relevant faults, has passed (or will pass) an official roadworthy inspection, and has a complete and up-to-date service history.</div>
+      </div>
+      <button class="detail-view-cond">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        View Condition Report
+      </button>
+      <div class="detail-row" style="margin-top:.8rem"><span class="detail-row-label">Vehicle Service History</span><span class="detail-row-value">${c.service}</span></div>
+      <div class="detail-row"><span class="detail-row-label">Category</span><span class="detail-row-value">A Rated</span></div>
+      <div class="detail-row"><span class="detail-row-label">Spare Key</span><span class="detail-row-value">${c.spare}</span></div>
+      <div class="detail-row"><span class="detail-row-label">Warranty</span><span class="detail-row-value">${c.warranty}</span></div>
+    </div>
+
+    <!-- Description -->
+    <div class="detail-card">
+      <div class="detail-card-title">About This Vehicle</div>
+      <p style="font-size:.84rem;color:var(--mid);line-height:1.85;">${c.desc}</p>
+    </div>
+  `;
+  document.getElementById('carDetail').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeDetail() {
+  document.getElementById('carDetail').classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
+</body>
+</html>
